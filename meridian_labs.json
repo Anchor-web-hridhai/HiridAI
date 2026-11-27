@@ -1,0 +1,347 @@
+{
+  "_credit": "anchor · coded by Adhyayan Kiran Kumar",
+  "organisation": {
+    "id": "meridian_labs",
+    "name": "Meridian Labs",
+    "label": "Simulated Organisation Environment (Meridian Labs)",
+    "as_of": "2026-11-27",
+    "notice": "All entities, permissions and tokens in this dataset are synthetic. ANCHOR performs read-only analysis; no real OAuth or cloud APIs are called."
+  },
+  "nodes": [
+    {
+      "id": "u_elena", "label": "Elena Rostova", "type": "user", "department": "Finance",
+      "status": "active", "sensitivity": "high", "owner": "Elena Rostova",
+      "description": "Head of Finance. Approves payroll runs and owns the finance vault.",
+      "attributes": {"title": "Head of Finance"}
+    },
+    {
+      "id": "u_marcus", "label": "Marcus Vance", "type": "user", "department": "Engineering",
+      "status": "active", "sensitivity": "high", "owner": "Marcus Vance",
+      "description": "Lead Engineer. Maintains the core production repository and the deploy pipeline.",
+      "attributes": {"title": "Lead Engineer"}
+    },
+    {
+      "id": "u_priya", "label": "Priya Nair", "type": "user", "department": "Operations",
+      "status": "active", "sensitivity": "medium", "owner": "Priya Nair",
+      "description": "Operations Manager. Administers the shared drive and approves most third-party tools.",
+      "attributes": {"title": "Operations Manager"}
+    },
+    {
+      "id": "u_maya", "label": "Maya Lin", "type": "user", "department": "Operations",
+      "status": "inactive", "sensitivity": "medium", "owner": "Priya Nair",
+      "description": "Former contractor. Engagement ended 47 days ago; offboarding was never completed.",
+      "attributes": {"title": "Former Contractor", "left_date": "2026-10-11", "left_days_ago": 47}
+    },
+    {
+      "id": "u_devon", "label": "Devon Brooks", "type": "user", "department": "Marketing",
+      "status": "active", "sensitivity": "low", "owner": "Devon Brooks",
+      "description": "Marketing Lead. Owns brand assets and creative tooling.",
+      "attributes": {"title": "Marketing Lead"}
+    },
+    {
+      "id": "app_quicknotes", "label": "QuickNotes Sync", "type": "app", "department": "Operations",
+      "status": "active", "sensitivity": "medium", "owner": "Priya Nair",
+      "description": "Third-party note-taking plugin approved only to sync meeting dates from the calendar.",
+      "attributes": {"vendor": "QuickNotes Inc.", "third_party": true}
+    },
+    {
+      "id": "app_meetingbot", "label": "MeetingBot AI", "type": "app", "department": "Operations",
+      "status": "active", "sensitivity": "medium", "owner": "Priya Nair",
+      "description": "Third-party calendar and transcription tool. Currently holds minimal access.",
+      "attributes": {"vendor": "MeetingBot Labs", "third_party": true}
+    },
+    {
+      "id": "app_hrportal", "label": "PeopleSync HR", "type": "app", "department": "HR",
+      "status": "active", "sensitivity": "medium", "owner": "Priya Nair",
+      "description": "HR management tool that exports payroll data to the finance vault.",
+      "attributes": {"vendor": "PeopleSync", "third_party": true}
+    },
+    {
+      "id": "app_designflow", "label": "DesignFlow Studio", "type": "app", "department": "Marketing",
+      "status": "active", "sensitivity": "low", "owner": "Devon Brooks",
+      "description": "Creative asset plugin used by the marketing team. No data access granted yet.",
+      "attributes": {"vendor": "DesignFlow", "third_party": true}
+    },
+    {
+      "id": "app_helpdesk_sync", "label": "Helpdesk Sync Connector", "type": "app", "department": "Customer Support",
+      "status": "active", "sensitivity": "medium", "owner": "Priya Nair",
+      "description": "Service integration that syncs ticket attachments from the shared drive and resolves customer IDs from the PII database.",
+      "attributes": {"vendor": "internal", "third_party": false, "service_integration": true}
+    },
+    {
+      "id": "agent_support", "label": "SupportCopilot AI", "type": "ai_agent", "department": "Customer Support",
+      "status": "active", "sensitivity": "medium", "owner": "Priya Nair",
+      "description": "Autonomous customer-support agent.",
+      "attributes": {"stated_boundary": "Read public help docs only", "autonomy": "high"}
+    },
+    {
+      "id": "agent_ops", "label": "AutoOps Deploy Agent", "type": "ai_agent", "department": "Engineering",
+      "status": "active", "sensitivity": "medium", "owner": "Marcus Vance",
+      "description": "Autonomous CI/CD workflow agent that publishes static site assets.",
+      "attributes": {"stated_boundary": "Publish static site assets only", "autonomy": "high"}
+    },
+    {
+      "id": "res_finance_vault", "label": "Q4 Payroll & Finance Vault", "type": "resource", "department": "Finance",
+      "status": "active", "sensitivity": "critical", "owner": "Elena Rostova",
+      "description": "Payroll runs, bank details and Q4 financial statements.",
+      "attributes": {"kind": "cloud_storage"}
+    },
+    {
+      "id": "res_pii_db", "label": "Customer PII Database", "type": "resource", "department": "Engineering",
+      "status": "active", "sensitivity": "critical", "owner": "Marcus Vance",
+      "description": "Production database holding customer names, emails and billing addresses.",
+      "attributes": {"kind": "database"}
+    },
+    {
+      "id": "res_shared_drive", "label": "Shared Operations Drive", "type": "resource", "department": "Operations",
+      "status": "active", "sensitivity": "high", "owner": "Priya Nair",
+      "description": "Company-wide operations drive. Contains a synced accounting subfolder and ticket attachment exports.",
+      "attributes": {"kind": "cloud_storage"}
+    },
+    {
+      "id": "res_eng_repo", "label": "Core Production Repo", "type": "resource", "department": "Engineering",
+      "status": "active", "sensitivity": "high", "owner": "Marcus Vance",
+      "description": "Source code and deploy configuration for production systems, including database migration credentials.",
+      "attributes": {"kind": "source_repository"}
+    },
+    {
+      "id": "res_marketing_assets", "label": "Brand Assets Folder", "type": "resource", "department": "Marketing",
+      "status": "active", "sensitivity": "low", "owner": "Devon Brooks",
+      "description": "Logos, campaign creatives and public brand guidelines.",
+      "attributes": {"kind": "cloud_storage"}
+    },
+    {
+      "id": "dev_marcus_laptop", "label": "Marcus MacBook Pro", "type": "device", "department": "Engineering",
+      "status": "active", "sensitivity": "medium", "owner": "Marcus Vance",
+      "description": "Managed, compliant laptop with disk encryption and EDR.",
+      "attributes": {"managed": true, "compliant": true, "bound_user": "u_marcus", "token_status": "fresh"}
+    },
+    {
+      "id": "dev_maya_tablet", "label": "Maya Personal iPad", "type": "device", "department": "Operations",
+      "status": "active", "sensitivity": "medium", "owner": "Maya Lin",
+      "description": "Unmanaged personal tablet that still holds a stale, synced QuickNotes token.",
+      "attributes": {"managed": false, "compliant": false, "bound_user": "u_maya", "token_status": "stale", "token_age_days": 47}
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_elena_finance", "source": "u_elena", "target": "res_finance_vault", "relationship": "accesses",
+      "intended_purpose": "Approve and review payroll and financial statements.",
+      "intended_scope": ["read:finance", "write:finance"], "actual_scope": ["read:finance", "write:finance"],
+      "approved_by": "Chief Financial Officer", "approved_date": "2024-03-04", "owner": "Elena Rostova"
+    },
+    {
+      "id": "e_elena_shared", "source": "u_elena", "target": "res_shared_drive", "relationship": "accesses",
+      "intended_purpose": "Collaborate with operations on budgets.",
+      "intended_scope": ["read:drive", "write:drive"], "actual_scope": ["read:drive", "write:drive"],
+      "approved_by": "Priya Nair", "approved_date": "2024-03-04", "owner": "Elena Rostova"
+    },
+    {
+      "id": "e_marcus_repo", "source": "u_marcus", "target": "res_eng_repo", "relationship": "accesses",
+      "intended_purpose": "Develop and review production code.",
+      "intended_scope": ["read:repo", "write:repo"], "actual_scope": ["read:repo", "write:repo"],
+      "approved_by": "Chief Technology Officer", "approved_date": "2023-11-20", "owner": "Marcus Vance"
+    },
+    {
+      "id": "e_marcus_laptop", "source": "u_marcus", "target": "dev_marcus_laptop", "relationship": "uses_device",
+      "intended_purpose": "Primary managed work device.",
+      "intended_scope": ["use:device"], "actual_scope": ["use:device"],
+      "approved_by": "IT Operations", "approved_date": "2025-01-13", "owner": "Marcus Vance"
+    },
+    {
+      "id": "e_laptop_repo", "source": "dev_marcus_laptop", "target": "res_eng_repo", "relationship": "accesses",
+      "intended_purpose": "Local development against the production repository.",
+      "intended_scope": ["read:repo", "write:repo"], "actual_scope": ["read:repo", "write:repo"],
+      "approved_by": "IT Operations", "approved_date": "2025-01-13", "owner": "Marcus Vance"
+    },
+    {
+      "id": "e_marcus_agentops", "source": "u_marcus", "target": "agent_ops", "relationship": "delegates_to",
+      "intended_purpose": "Delegate routine static-site publishing to the deploy agent.",
+      "intended_scope": ["delegate:site_publishing"], "actual_scope": ["delegate:site_publishing"],
+      "approved_by": "Chief Technology Officer", "approved_date": "2025-06-02", "owner": "Marcus Vance"
+    },
+    {
+      "id": "e_agentops_marketing", "source": "agent_ops", "target": "res_marketing_assets", "relationship": "writes_to",
+      "intended_purpose": "Publish approved brand assets to the static marketing site.",
+      "intended_scope": ["write:static_site_assets"], "actual_scope": ["write:static_site_assets"],
+      "approved_by": "Marcus Vance", "approved_date": "2025-06-02", "owner": "Marcus Vance"
+    },
+    {
+      "id": "e_priya_shared", "source": "u_priya", "target": "res_shared_drive", "relationship": "accesses",
+      "intended_purpose": "Administer operations documents.",
+      "intended_scope": ["read:drive", "write:drive"], "actual_scope": ["read:drive", "write:drive"],
+      "approved_by": "Chief Operating Officer", "approved_date": "2023-09-18", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_priya_hr", "source": "u_priya", "target": "app_hrportal", "relationship": "integrated_with",
+      "intended_purpose": "Administer the HR tool for the operations team.",
+      "intended_scope": ["admin:hr_portal"], "actual_scope": ["admin:hr_portal"],
+      "approved_by": "Chief Operating Officer", "approved_date": "2024-02-12", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_priya_quicknotes", "source": "u_priya", "target": "app_quicknotes", "relationship": "delegates_to",
+      "intended_purpose": "Authorised the note-taking plugin for meeting-date syncing.",
+      "intended_scope": ["delegate:notes_sync"], "actual_scope": ["delegate:notes_sync"],
+      "approved_by": "Priya Nair", "approved_date": "2025-04-22", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_priya_meetingbot", "source": "u_priya", "target": "app_meetingbot", "relationship": "delegates_to",
+      "intended_purpose": "Authorised the meeting assistant for calendar and transcription.",
+      "intended_scope": ["delegate:meeting_assistant"], "actual_scope": ["delegate:meeting_assistant"],
+      "approved_by": "Priya Nair", "approved_date": "2026-08-30", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_priya_support", "source": "u_priya", "target": "agent_support", "relationship": "delegates_to",
+      "intended_purpose": "Delegate tier-1 support answers to the support agent.",
+      "intended_scope": ["delegate:support_automation"], "actual_scope": ["delegate:support_automation"],
+      "approved_by": "Chief Operating Officer", "approved_date": "2026-02-09", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_quicknotes_shared", "source": "app_quicknotes", "target": "res_shared_drive", "relationship": "integrated_with",
+      "intended_purpose": "Sync meeting dates.",
+      "intended_scope": ["read:calendar"], "actual_scope": ["read:calendar", "read:drive_all", "export:files"],
+      "approved_by": "Priya Nair", "approved_date": "2025-04-22", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_maya_shared", "source": "u_maya", "target": "res_shared_drive", "relationship": "accesses",
+      "intended_purpose": "Contractor access to operations documents for the migration project.",
+      "intended_scope": ["read:drive", "write:drive"], "actual_scope": ["read:drive", "write:drive"],
+      "approved_by": "Priya Nair", "approved_date": "2025-12-01", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_maya_tablet", "source": "u_maya", "target": "dev_maya_tablet", "relationship": "uses_device",
+      "intended_purpose": "Contractor-owned device enrolled for project access.",
+      "intended_scope": ["use:device"], "actual_scope": ["use:device"],
+      "approved_by": "IT Operations", "approved_date": "2025-12-01", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_tablet_quicknotes", "source": "dev_maya_tablet", "target": "app_quicknotes", "relationship": "synced_token",
+      "intended_purpose": "Sync the contractor's personal notes while engaged.",
+      "intended_scope": ["sync:notes_token"], "actual_scope": ["sync:notes_token"],
+      "approved_by": "Maya Lin", "approved_date": "2025-12-03", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_shared_finance", "source": "res_shared_drive", "target": "res_finance_vault", "relationship": "integrated_with",
+      "intended_purpose": "Shared accounting subfolder synced from the finance vault for month-end close.",
+      "intended_scope": ["read:accounting_subfolder"], "actual_scope": ["read:accounting_subfolder"],
+      "approved_by": "Elena Rostova", "approved_date": "2024-07-15", "owner": "Elena Rostova"
+    },
+    {
+      "id": "e_shared_helpdesk", "source": "res_shared_drive", "target": "app_helpdesk_sync", "relationship": "integrated_with",
+      "intended_purpose": "Export ticket attachments from the shared drive into the helpdesk.",
+      "intended_scope": ["sync:ticket_attachments"], "actual_scope": ["sync:ticket_attachments"],
+      "approved_by": "Priya Nair", "approved_date": "2025-02-10", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_helpdesk_pii", "source": "app_helpdesk_sync", "target": "res_pii_db", "relationship": "reads_from",
+      "intended_purpose": "Resolve customer IDs referenced in support tickets.",
+      "intended_scope": ["read:ticket_customer_ids"], "actual_scope": ["read:ticket_customer_ids"],
+      "approved_by": "Marcus Vance", "approved_date": "2025-02-10", "owner": "Marcus Vance"
+    },
+    {
+      "id": "e_support_shared", "source": "agent_support", "target": "res_shared_drive", "relationship": "reads_from",
+      "intended_purpose": "Read public help documents stored on the shared drive.",
+      "intended_scope": ["read:public_help_docs"], "actual_scope": ["read:public_help_docs"],
+      "approved_by": "Priya Nair", "approved_date": "2026-02-09", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_repo_pii", "source": "res_eng_repo", "target": "res_pii_db", "relationship": "integrated_with",
+      "intended_purpose": "Deploy schema migrations to the production database.",
+      "intended_scope": ["deploy:schema_migrations"], "actual_scope": ["deploy:schema_migrations"],
+      "approved_by": "Chief Technology Officer", "approved_date": "2023-11-20", "owner": "Marcus Vance"
+    },
+    {
+      "id": "e_devon_marketing", "source": "u_devon", "target": "res_marketing_assets", "relationship": "accesses",
+      "intended_purpose": "Manage brand assets and campaign creatives.",
+      "intended_scope": ["read:brand_assets", "write:brand_assets"], "actual_scope": ["read:brand_assets", "write:brand_assets"],
+      "approved_by": "Chief Marketing Officer", "approved_date": "2024-05-06", "owner": "Devon Brooks"
+    },
+    {
+      "id": "e_devon_designflow", "source": "u_devon", "target": "app_designflow", "relationship": "delegates_to",
+      "intended_purpose": "Authorised the design plugin for the marketing workspace.",
+      "intended_scope": ["delegate:design_plugin"], "actual_scope": ["delegate:design_plugin"],
+      "approved_by": "Devon Brooks", "approved_date": "2026-05-19", "owner": "Devon Brooks"
+    },
+    {
+      "id": "e_meetingbot_marketing", "source": "app_meetingbot", "target": "res_marketing_assets", "relationship": "reads_from",
+      "intended_purpose": "Attach public event banners to meeting invitations.",
+      "intended_scope": ["read:event_banners"], "actual_scope": ["read:event_banners"],
+      "approved_by": "Priya Nair", "approved_date": "2026-08-30", "owner": "Priya Nair"
+    },
+    {
+      "id": "e_hrportal_finance", "source": "app_hrportal", "target": "res_finance_vault", "relationship": "writes_to",
+      "intended_purpose": "Export approved payroll batches into the finance vault.",
+      "intended_scope": ["write:payroll_export"], "actual_scope": ["write:payroll_export"],
+      "approved_by": "Elena Rostova", "approved_date": "2024-02-12", "owner": "Elena Rostova"
+    }
+  ],
+  "attack_scenarios": [
+    {
+      "id": "atk_stolen_ipad",
+      "title": "Stolen personal iPad",
+      "actor": "Opportunist with a stolen device",
+      "entry_node": "dev_maya_tablet",
+      "vector": "Maya Lin's personal iPad is unmanaged, so nobody can remote-wipe it. Its synced QuickNotes token never expired, and whoever holds the tablet holds that token."
+    },
+    {
+      "id": "atk_vendor_breach",
+      "title": "QuickNotes vendor breach",
+      "actor": "Attacker who breached a third-party vendor",
+      "entry_node": "app_quicknotes",
+      "vector": "QuickNotes Inc. is compromised. The attacker replays the OAuth grant Meridian Labs approved and inherits every scope the plugin holds today, including the ones nobody reviewed."
+    },
+    {
+      "id": "atk_prompt_injection",
+      "title": "Prompt-injected support agent",
+      "actor": "Anonymous customer sending a crafted support ticket",
+      "entry_node": "agent_support",
+      "vector": "A support ticket hides instructions that SupportCopilot obeys. The agent is meant to read public help docs only, but it acts autonomously with whatever access it was given."
+    },
+    {
+      "id": "atk_phished_manager",
+      "title": "Phished operations manager",
+      "actor": "Phisher holding Priya Nair's session",
+      "entry_node": "u_priya",
+      "vector": "Priya Nair clicks a convincing login prompt. The attacker now has her session and everything she has delegated to tools and agents."
+    },
+    {
+      "id": "atk_returning_contractor",
+      "title": "Offboarded contractor returns",
+      "actor": "Former contractor, or anyone with her credentials",
+      "entry_node": "u_maya",
+      "vector": "Maya Lin left 47 days ago but her account was never disabled. Her credentials still work because offboarding was never completed."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sc_meetingbot_shared_drive",
+      "title": "Let MeetingBot AI read the Shared Drive",
+      "description": "Operations wants MeetingBot AI to attach meeting notes to shared documents, so it requests read access to the Shared Operations Drive.",
+      "proposal": {
+        "source": "app_meetingbot", "target": "res_shared_drive", "relationship": "reads_from",
+        "actual_scope": ["read:shared_drive"],
+        "intended_purpose": "Attach meeting notes and transcripts to shared operations documents."
+      }
+    },
+    {
+      "id": "sc_agentops_repo_admin",
+      "title": "Give AutoOps Deploy Agent repo admin",
+      "description": "Engineering wants the autonomous deploy agent to push hotfixes without human review, so it requests admin write access to the Core Production Repo.",
+      "proposal": {
+        "source": "agent_ops", "target": "res_eng_repo", "relationship": "writes_to",
+        "actual_scope": ["write:repo_admin"],
+        "intended_purpose": "Allow the deploy agent to push hotfixes and manage branch protections autonomously."
+      }
+    },
+    {
+      "id": "sc_designflow_brand_assets",
+      "title": "Let DesignFlow Studio read Brand Assets",
+      "description": "Marketing wants DesignFlow Studio to load logos and campaign creatives from the Brand Assets Folder.",
+      "proposal": {
+        "source": "app_designflow", "target": "res_marketing_assets", "relationship": "reads_from",
+        "actual_scope": ["read:brand_assets"],
+        "intended_purpose": "Load logos and campaign creatives into design templates."
+      }
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/*
+ * ANCHOR design language: warm near-black, one mint accent, hairline borders, flat surfaces.
+ * Schibsted Grotesk for UI and headlines, JetBrains Mono for small uppercase labels.
+ */
+:root {
+  --bg: #0c0e0c;
+  --bg-raised: #121512;
+  --surface: #181b17;
+  --fg: #e8ebe4;
+  --fg-2: #b3b8ad;
+  --fg-3: #8a9086;
+  --line: #e8ebe417;
+  --line-strong: #e8ebe430;
+
+  --accent: #84d9a0; /* mint: live, active, primary hover */
+  --accent-ink: #0c0e0c;
+  --accent-soft: #84d9a01a;
+  --open: #9db8e6; /* blue: medium / informational */
+  --lab: #e5b766; /* amber: high / drift / warnings */
+  --risk: #ee8f82; /* soft coral: critical / afterlife / blast radius */
+  --agent: #b9a8ec; /* lavender: autonomous AI agents */
+
+  --shadow-pop: 0 1px 2px #0006, 0 18px 40px -16px #000000b3;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-midnight: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-surface: var(--surface);
+  --color-ink: var(--fg);
+  --color-ink-2: var(--fg-2);
+  --color-ink-dim: var(--fg-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* semantic palette (names kept so every component re-skins from here) */
+  --color-signal: var(--accent);
+  --color-safe: var(--accent);
+  --color-open: var(--open);
+  --color-drift: var(--lab);
+  --color-risk: var(--risk);
+  --color-agent: var(--agent);
+
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", SFMono-Regular, Consolas, monospace;
+
+  --animate-pop: pop-in 0.22s var(--ease-out);
+  --animate-fade: fade-in 0.16s ease-out;
+  --animate-slide-up: slide-up 0.28s var(--ease-out);
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--bg);
+  /* landing page: chapter links glide, and land below the fixed header */
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* flat raised surface: panels, dialogs, popovers */
+.glass-panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+}
+
+/* the one translucent element: the sticky header */
+.site-header {
+  background: #0c0e0cc7;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* small uppercase mono label */
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+/* display type: tight, heavy, lowercase */
+.display {
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+.title {
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* text link: underline draws away on hover and the text turns mint */
+.text-link {
+  color: var(--fg);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: color 0.16s var(--ease-out), background-size 0.28s var(--ease-out);
+}
+.text-link:hover {
+  color: var(--accent);
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+}
+
+/* faint dot grid */
+.bg-blueprint {
+  background-image: radial-gradient(circle at 1px 1px, #e8ebe414 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e8ebe42a transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #e8ebe42a;
+  border-radius: 9999px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: #84d9a099;
+}
+
+/* in the base layer so Tailwind's outline-none / focus utilities can override it */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* neural-network style: dots travel along a connection in the direction of access */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -14.1;
+  }
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+@keyframes ring-pulse {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* landing: GPU-composited rotation for the closing orbit rings */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* landing: scroll cue travelling down its line */
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+/* landing: infinite capability strip */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.edge-flow {
+  stroke-dasharray: 0.1 14;
+  stroke-linecap: round;
+  animation: flow 2.4s linear infinite;
+  pointer-events: none;
+}
+.edge-flow-fast {
+  animation-duration: 0.9s;
+}
+.edge-march {
+  animation: march 0.9s linear infinite;
+}
+.ring-pulse {
+  animation: ring-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* adhyayan kiran kumar — anchor */

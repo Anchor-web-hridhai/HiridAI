@@ -1,0 +1,11 @@
+# Netlify: build the Next.js app in /frontend. Set NEXT_PUBLIC_API_URL in the site's environment variables.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

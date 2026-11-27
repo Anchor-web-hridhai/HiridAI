@@ -1,0 +1,16 @@
+# Render blueprint for the ANCHOR backend. The frontend goes on Vercel or Netlify (see DEPLOY.md).
+services:
+  - type: web
+    name: anchor-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    plan: starter
+    envVars:
+      - key: ANCHOR_CORS_ORIGINS
+        sync: false # set to your frontend URL, e.g. https://anchor.vercel.app
+    disk:
+      name: anchor-data
+      mountPath: /app/data
+      sizeGB: 1
